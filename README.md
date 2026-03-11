@@ -1,8 +1,6 @@
-# Event-Driven Dynamic Pricing Engine
+# Dynamic Pricing Engine (Event Driven)
 
-## Overview
-
-This project implements a distributed dynamic pricing system for FMCG products using:
+Production-grade backend system built with:
 
 * Django
 * Django REST Framework
@@ -10,13 +8,16 @@ This project implements a distributed dynamic pricing system for FMCG products u
 * Redis
 * RabbitMQ
 * Celery
+* JWT Authentication
 
-The system automatically recalculates product prices based on:
+## Features
+
+Dynamic pricing based on:
 
 * demand velocity
 * inventory levels
 * competitor prices
-* margin protection rules
+* margin protection
 
 ## Architecture
 
@@ -24,71 +25,63 @@ Client → Django API → PostgreSQL
 ↓
 Redis Cache
 ↓
-RabbitMQ Event Broker
+RabbitMQ
 ↓
 Celery Workers
 
-## Features
+## Authentication
 
-* Event-driven architecture
-* Dynamic pricing engine
-* Demand velocity calculation
-* Competitor price monitoring
-* Margin protection
-* Redis caching
-* Celery async processing
-* RabbitMQ event messaging
-* JWT/Token authentication
-* Middleware for tenant isolation
-* REST API using DRF
+JWT authentication using:
 
-## Run the Project
+djangorestframework-simplejwt
 
-### 1 Install dependencies
+Endpoints
 
-pip install -r requirements.txt
+POST /api/token/
 
-### 2 Run Docker services
+POST /api/token/refresh/
+
+## Run Project
+
+Install dependencies
+
+pip install -r requirements/base.txt
+
+Run Docker services
 
 docker-compose up
 
-### 3 Run migrations
+Run migrations
 
 python manage.py migrate
 
-### 4 Create superuser
+Create admin
 
 python manage.py createsuperuser
 
-### 5 Start Django
+Run server
 
 python manage.py runserver
 
-### 6 Start Celery Worker
+Run celery
 
 celery -A config worker -l info
-
-### 7 Start Celery Beat
-
-celery -A config beat -l info
-
-## Example API
-
-GET /api/products/
-
-POST /api/products/
-
-POST /api/login/
-
-## Monitoring
 
 RabbitMQ UI
 
 http://localhost:15672
 
-## Future Improvements
+## API Examples
 
-* Machine learning demand forecasting
-* real-time dashboard
-* rule configuration UI
-* Kubernetes deployment
+GET /api/products/
+
+POST /api/products/
+
+## Tech Highlights
+
+* Event driven pricing engine
+* distributed async tasks
+* repository + service architecture
+* JWT authentication
+* Redis caching
+* production folder structure
